@@ -1,0 +1,125 @@
+/* frontend/src/App.css */
+
+/* --- Variáveis e Reset Básico --- */
+:root {
+  --primary-color: #007bff; /* Azul primário para botões e links */
+  --accent-color: #dc3545; /* Vermelho para ações de exclusão */
+  --text-color: #333;
+  --bg-color: #f8f9fa;
+  --border-color: #ced4da;
+  --hover-bg: #e2e6ea;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: var(--bg-color);
+  color: var(--text-color);
+}
+
+/* --- Layout Principal --- */
+.App > div { /* Estilos aplicados ao container principal do ProdutoCRUD */
+  padding: 40px 20px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+h1, h2 {
+  color: var(--primary-color);
+  border-bottom: 2px solid var(--primary-color);
+  padding-bottom: 10px;
+  margin-top: 30px;
+}
+
+/* --- Formulário (Cadastro/Edição) --- */
+form {
+  background-color: #fff;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  padding: 25px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  margin-bottom: 5px;
+  font-weight: bold;
+}
+
+input[type="text"],
+input[type="number"],
+textarea {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 10px;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  box-sizing: border-box; /* Garante que padding e borda não aumentem a largura total */
+}
+
+/* --- Botões --- */
+button {
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+  margin-top: 15px;
+}
+
+button:hover {
+  background-color: #0056b3;
+}
+
+button:disabled {
+  background-color: #999;
+  cursor: not-allowed;
+}
+
+/* Botão Excluir */
+button[style*="red"], button[style*="red"]:hover {
+  background-color: var(--accent-color) !important;
+}
+button[style*="red"]:hover {
+  background-color: #c82333 !important;
+}
+
+/* --- Tabela de Listagem --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 8px;
+  overflow: hidden; /* Garante cantos arredondados na tabela */
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+th, td {
+  border: 1px solid #ddd;
+  padding: 12px 15px;
+  text-align: left;
+}
+
+th {
+  background-color: var(--primary-color);
+  color: white;
+  font-weight: bold;
+}
+
+/* Efeito Zebra para melhor leitura */
+tr:nth-child(even) {
+  background-color: #f2f2f2;
+}
+
+/* Ações na Tabela (Botões de Editar/Excluir) */
+td button {
+  padding: 8px 12px;
+  font-size: 14px;
+  margin: 0 5px 0 0; /* Espaçamento entre os botões */
+  margin-top: 0;
+}
